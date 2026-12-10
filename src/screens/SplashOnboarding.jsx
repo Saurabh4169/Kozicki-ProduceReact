@@ -141,7 +141,7 @@ export function OnboardingScreen() {
         style={{
           position: 'relative',
           zIndex: 2,
-          padding: '48px 22px 0',
+          padding: '18px 20px 0',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -166,7 +166,7 @@ export function OnboardingScreen() {
       </div>
 
       {/* Bottom Content */}
-      <div style={{ position: 'relative', zIndex: 2, padding: '0 22px calc(20px + env(safe-area-inset-bottom, 0px))' }}>
+      <div style={{ position: 'relative', zIndex: 2, padding: '0 22px calc(24px + env(safe-area-inset-bottom, 0px))' }}>
         <span
           style={{
             display: 'block',

@@ -266,91 +266,141 @@ export function LoginScreen() {
       style={{
         flex: 1,
         background: '#FFFFFF',
-        padding: '50px 24px 30px',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
+        overflow: 'hidden',
       }}
     >
-      <div>
+      {/* BigBasket-Style Green Top Banner */}
+      <div
+        style={{
+          background: 'linear-gradient(145deg, #1B2E12 0%, #3B7020 100%)',
+          padding: '28px 22px 46px',
+          color: '#FFFFFF',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
+        }}
+      >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Logo size="md" />
+          <Logo size="sm" />
+        </div>
+        <div>
+          <div className="font-serif" style={{ fontSize: 22, fontWeight: 700 }}>
+            Fresh from Waterford
+          </div>
+          <div style={{ fontSize: 12.5, color: 'rgba(255, 255, 255, 0.8)', marginTop: 2 }}>
+            Farm-to-door delivery in 18 mins
+          </div>
+        </div>
+      </div>
+
+      {/* Rounded White Form Sheet */}
+      <div
+        style={{
+          flex: 1,
+          background: '#FFFFFF',
+          borderRadius: '28px 28px 0 0',
+          marginTop: -24,
+          padding: '24px 22px 24px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h1 className="font-serif" style={{ fontSize: 23, color: 'var(--field-green)' }}>
+              {authTab === 'login' ? 'Sign In' : 'Create Account'}
+            </h1>
+            <div
+              style={{
+                display: 'flex',
+                background: '#F4F7F2',
+                borderRadius: 20,
+                padding: 3,
+                border: '1px solid #EAEDE8',
+              }}
+            >
+              {[
+                { id: 'login', label: 'Sign In' },
+                { id: 'signup', label: 'Sign Up' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setAuthTab(t.id)}
+                  style={{
+                    padding: '5px 12px',
+                    borderRadius: 17,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    background: authTab === t.id ? '#4C8C2B' : 'transparent',
+                    color: authTab === t.id ? '#FFFFFF' : '#5A6653',
+                  }}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Phone / Email Switcher */}
           <div
             style={{
               display: 'flex',
               background: '#F4F7F2',
-              borderRadius: 20,
-              padding: 3,
+              borderRadius: 14,
+              padding: 4,
+              marginTop: 18,
               border: '1px solid #EAEDE8',
             }}
           >
-            {[
-              { id: 'login', label: 'Sign In' },
-              { id: 'signup', label: 'Sign Up' },
-            ].map((t) => (
+            {['phone', 'email'].map((m) => (
               <button
-                key={t.id}
+                key={m}
                 type="button"
-                onClick={() => setAuthTab(t.id)}
+                onClick={() => setMode(m)}
                 style={{
-                  padding: '6px 14px',
-                  borderRadius: 17,
-                  fontSize: 12.5,
-                  fontWeight: 700,
-                  background: authTab === t.id ? '#4C8C2B' : 'transparent',
-                  color: authTab === t.id ? '#FFFFFF' : '#5A6653',
-                  transition: 'all 0.15s ease',
+                  flex: 1,
+                  padding: '8px 0',
+                  borderRadius: 11,
+                  fontSize: 13,
+                  fontWeight: 600,
+                  background: mode === m ? '#FFFFFF' : 'transparent',
+                  color: mode === m ? 'var(--field-green)' : 'var(--text-secondary)',
+                  boxShadow: mode === m ? '0 2px 6px rgba(27,46,18,0.06)' : 'none',
                 }}
               >
-                {t.label}
+                {m === 'phone' ? 'Phone Number' : 'Email Address'}
               </button>
             ))}
           </div>
-        </div>
 
-        <h1 className="font-serif" style={{ fontSize: 28, color: 'var(--field-green)', marginTop: 26 }}>
-          {authTab === 'login' ? 'Welcome back' : 'Create account'}
-        </h1>
-        <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginTop: 6 }}>
-          {authTab === 'login'
-            ? 'Sign in to track your farm deliveries and reorder favourites.'
-            : 'Join Kozicki Produce for fresh Waterford farm-to-door delivery.'}
-        </p>
+          <form onSubmit={handleContinue} style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {authTab === 'signup' && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  background: '#FFFFFF',
+                  border: '1.5px solid #EAEDE8',
+                  borderRadius: 14,
+                  padding: '12px 14px',
+                }}
+              >
+                <User size={18} color="#4C8C2B" />
+                <input
+                  type="text"
+                  placeholder="Full Name"
+                  value={nameVal}
+                  onChange={(e) => setNameVal(e.target.value)}
+                  style={{ border: 'none', fontSize: 14.5, width: '100%', color: 'var(--field-green)' }}
+                />
+              </div>
+            )}
 
-        {/* Phone / Email Switcher */}
-        <div
-          style={{
-            display: 'flex',
-            background: '#F4F7F2',
-            borderRadius: 14,
-            padding: 4,
-            marginTop: 22,
-            border: '1px solid #EAEDE8',
-          }}
-        >
-          {['phone', 'email'].map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMode(m)}
-              style={{
-                flex: 1,
-                padding: '9px 0',
-                borderRadius: 11,
-                fontSize: 13,
-                fontWeight: 600,
-                background: mode === m ? '#FFFFFF' : 'transparent',
-                color: mode === m ? 'var(--field-green)' : 'var(--text-secondary)',
-                boxShadow: mode === m ? '0 2px 6px rgba(27,46,18,0.06)' : 'none',
-              }}
-            >
-              {m === 'phone' ? 'Phone Number' : 'Email Address'}
-            </button>
-          ))}
-        </div>
-
-        <form onSubmit={handleContinue} style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {authTab === 'signup' && (
             <div
               style={{
                 display: 'flex',
@@ -358,97 +408,77 @@ export function LoginScreen() {
                 gap: 10,
                 background: '#FFFFFF',
                 border: '1.5px solid #EAEDE8',
-                borderRadius: 15,
-                padding: '13px 15px',
+                borderRadius: 14,
+                padding: '12px 14px',
               }}
             >
-              <User size={18} color="#4C8C2B" />
+              {mode === 'phone' ? <Phone size={18} color="#4C8C2B" /> : <Mail size={18} color="#4C8C2B" />}
               <input
-                type="text"
-                placeholder="Full Name"
-                value={nameVal}
-                onChange={(e) => setNameVal(e.target.value)}
+                type={mode === 'phone' ? 'tel' : 'email'}
+                placeholder={mode === 'phone' ? '(519) 555-0148' : 'you@example.com'}
+                value={inputVal}
+                onChange={(e) => setInputVal(e.target.value)}
                 style={{ border: 'none', fontSize: 14.5, width: '100%', color: 'var(--field-green)' }}
               />
             </div>
-          )}
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              background: '#FFFFFF',
-              border: '1.5px solid #EAEDE8',
-              borderRadius: 15,
-              padding: '13px 15px',
-            }}
-          >
-            {mode === 'phone' ? <Phone size={18} color="#4C8C2B" /> : <Mail size={18} color="#4C8C2B" />}
-            <input
-              type={mode === 'phone' ? 'tel' : 'email'}
-              placeholder={mode === 'phone' ? '(519) 555-0148' : 'you@example.com'}
-              value={inputVal}
-              onChange={(e) => setInputVal(e.target.value)}
-              style={{ border: 'none', fontSize: 14.5, width: '100%', color: 'var(--field-green)' }}
-            />
-          </div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                background: '#FFFFFF',
+                border: '1.5px solid #EAEDE8',
+                borderRadius: 14,
+                padding: '12px 14px',
+              }}
+            >
+              <Lock size={18} color="#4C8C2B" />
+              <input
+                type={showPass ? 'text' : 'password'}
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                style={{ border: 'none', fontSize: 14.5, width: '100%', color: 'var(--field-green)' }}
+              />
+              <button type="button" onClick={() => setShowPass(!showPass)} style={{ color: '#8B9685', display: 'flex' }}>
+                {showPass ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
+            </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              background: '#FFFFFF',
-              border: '1.5px solid #EAEDE8',
-              borderRadius: 15,
-              padding: '13px 15px',
-            }}
-          >
-            <Lock size={18} color="#4C8C2B" />
-            <input
-              type={showPass ? 'text' : 'password'}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              style={{ border: 'none', fontSize: 14.5, width: '100%', color: 'var(--field-green)' }}
-            />
-            <button type="button" onClick={() => setShowPass(!showPass)} style={{ color: '#8B9685', display: 'flex' }}>
-              {showPass ? <EyeOff size={17} /> : <Eye size={17} />}
+            <button
+              type="submit"
+              style={{
+                width: '100%',
+                marginTop: 6,
+                background: 'var(--leaf-green)',
+                color: '#fff',
+                padding: '14px',
+                borderRadius: 14,
+                fontSize: 15,
+                fontWeight: 700,
+                boxShadow: '0 6px 18px rgba(76, 140, 43, 0.25)',
+              }}
+            >
+              {authTab === 'login' ? 'Continue' : 'Create Account'}
             </button>
-          </div>
+          </form>
+        </div>
 
+        <div style={{ textAlign: 'center' }}>
           <button
-            type="submit"
+            type="button"
+            onClick={handleGuest}
             style={{
-              width: '100%',
-              marginTop: 6,
-              background: 'var(--leaf-green)',
-              color: '#fff',
-              padding: '15px',
-              borderRadius: 16,
-              fontSize: 15.5,
-              fontWeight: 700,
-              boxShadow: '0 6px 18px rgba(76, 140, 43, 0.25)',
+              fontSize: 14,
+              fontWeight: 600,
+              color: 'var(--leaf-green)',
+              padding: '8px 16px',
             }}
           >
-            {authTab === 'login' ? 'Sign In' : 'Create Account'}
+            Browse as Guest →
           </button>
-        </form>
-      </div>
-
-      <div style={{ textAlign: 'center' }}>
-        <button
-          onClick={handleGuest}
-          style={{
-            fontSize: 14,
-            fontWeight: 600,
-            color: 'var(--leaf-green)',
-            padding: '10px 16px',
-          }}
-        >
-          Browse as Guest →
-        </button>
+        </div>
       </div>
     </div>
   );

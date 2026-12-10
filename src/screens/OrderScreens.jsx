@@ -10,7 +10,7 @@ export function OrderTrackingScreen() {
   if (!order) return null;
 
   return (
-    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '48px 18px 110px' }}>
+    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '20px 18px 110px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
         <button
           onClick={() => navigate('orders', { tab: 'orders' })}
@@ -166,7 +166,7 @@ export function OrderHistoryScreen() {
   const { orders, navigate, reorder } = useApp();
 
   return (
-    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '48px 18px 110px' }}>
+    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '20px 18px 110px' }}>
       <h1 className="font-serif" style={{ fontSize: 24, color: 'var(--field-green)' }}>
         Your Orders
       </h1>

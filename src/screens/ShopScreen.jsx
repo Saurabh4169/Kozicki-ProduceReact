@@ -26,7 +26,7 @@ export function ShopScreen() {
   });
 
   return (
-    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '48px 18px 104px' }}>
+    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '20px 18px 104px' }}>
       <h1 className="font-serif" style={{ fontSize: 24, color: 'var(--field-green)' }}>
         Farm Stand
       </h1>

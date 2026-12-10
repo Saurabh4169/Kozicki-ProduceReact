@@ -59,7 +59,7 @@ export function HomeScreen() {
       <div
         style={{
           background: '#1B2E12',
-          padding: '44px 20px 56px',
+          padding: '18px 20px 50px',
           color: '#fff',
           position: 'relative',
           overflow: 'hidden',

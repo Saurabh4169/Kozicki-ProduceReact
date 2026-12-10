@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowLeft, Check, Truck, Clock, RotateCcw, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Check, Truck, Clock, RotateCcw, Phone, HelpCircle, CreditCard, PackageCheck } from 'lucide-react';
+import { ProduceArt } from '../components/ProduceArt';
 import { useApp } from '../context/AppContext';
 
 const STAGES = ['Placed', 'Harvested', 'Packed', 'Out for Delivery', 'Delivered'];
@@ -158,6 +159,120 @@ export function OrderTrackingScreen() {
           );
         })}
       </div>
+
+      {/* Delivery Agent & Help */}
+      <div
+        style={{
+          marginTop: 14,
+          background: '#fff',
+          borderRadius: 20,
+          padding: 16,
+          border: '1px solid var(--border-light)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 10,
+        }}
+      >
+        <div>
+          <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            Delivery Agent
+          </div>
+          <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--field-green)', marginTop: 2 }}>
+            Jon Kozicki
+          </div>
+          <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', marginTop: 1 }}>
+            (519) 410-9299
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <a
+            href="tel:5194109299"
+            style={{
+              background: 'var(--leaf-green-light)',
+              color: 'var(--leaf-green)',
+              padding: '9px 12px',
+              borderRadius: 12,
+              fontSize: 12.5,
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+              textDecoration: 'none',
+            }}
+          >
+            <Phone size={14} /> Call
+          </a>
+          <button
+            onClick={() => navigate('farm')}
+            style={{
+              background: '#F4F7F2',
+              color: 'var(--field-green)',
+              padding: '9px 12px',
+              borderRadius: 12,
+              fontSize: 12.5,
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+            }}
+          >
+            <HelpCircle size={14} /> Help
+          </button>
+        </div>
+      </div>
+
+      {/* Order Items & Payment Summary */}
+      <div
+        style={{
+          marginTop: 14,
+          background: '#fff',
+          borderRadius: 20,
+          padding: 16,
+          border: '1px solid var(--border-light)',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--field-green)' }}>
+            Order Summary ({order.items.length} items)
+          </span>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 4,
+              fontSize: 11,
+              fontWeight: 700,
+              padding: '3px 9px',
+              borderRadius: 10,
+              background: 'var(--leaf-green-light)',
+              color: 'var(--leaf-green)',
+            }}
+          >
+            <CreditCard size={11} /> Paid
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {order.items.map((item, i) => (
+            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--text-secondary)' }}>
+              <span>
+                <strong style={{ color: 'var(--field-green)' }}>{item.qty}×</strong> {item.name} ({item.unit})
+              </span>
+              <span style={{ fontWeight: 600, color: 'var(--field-green)' }}>
+                ${(item.price * item.qty).toFixed(2)}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ height: 1, background: 'var(--border-light)', margin: '12px 0' }} />
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 800, color: 'var(--field-green)' }}>
+          <span>Total (CAD)</span>
+          <span>${order.total.toFixed(2)}</span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -174,75 +289,93 @@ export function OrderHistoryScreen() {
         Track active deliveries or reorder in one tap
       </p>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 18 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 18 }}>
         {orders.map((order) => (
           <div
             key={order.id}
             style={{
               background: '#fff',
               borderRadius: 18,
-              padding: 16,
               border: '1px solid var(--border-light)',
               boxShadow: 'var(--shadow-sm)',
+              display: 'flex',
+              overflow: 'hidden',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--field-green)' }}>{order.id}</span>
-              <span
-                style={{
-                  fontSize: 11.5,
-                  fontWeight: 700,
-                  padding: '4px 10px',
-                  borderRadius: 12,
-                  background: order.status === 'Delivered' ? 'var(--leaf-green-light)' : 'var(--harvest-gold-soft)',
-                  color: order.status === 'Delivered' ? 'var(--leaf-green)' : '#9C740C',
-                }}
-              >
-                {order.status}
-              </span>
+            {/* Left Status Column */}
+            <div
+              style={{
+                width: 112,
+                background: '#F4F7F2',
+                padding: '14px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                borderRight: '1px solid var(--border-light)',
+              }}
+            >
+              <div>
+                <PackageCheck size={18} color="#4C8C2B" />
+                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--field-green)', marginTop: 6, lineHeight: 1.25 }}>
+                  {order.status === 'Delivered' ? 'Order delivered' : order.status}
+                </div>
+              </div>
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>{order.date}</div>
             </div>
 
-            <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', marginTop: 4 }}>
-              {order.date} • {order.items.length} item{order.items.length > 1 ? 's' : ''} • ${order.total.toFixed(2)} CAD
-            </div>
+            {/* Right Details Column */}
+            <div style={{ flex: 1, padding: '14px 14px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--field-green)' }}>
+                  ${order.total.toFixed(2)} CAD
+                </span>
+                <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)' }}>
+                  {order.id}
+                </span>
+              </div>
 
-            <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
-              <button
-                onClick={() => navigate('tracking', { order, tab: 'orders' })}
-                style={{
-                  flex: 1,
-                  background: 'var(--cream-bg)',
-                  color: 'var(--field-green)',
-                  padding: '10px',
-                  borderRadius: 12,
-                  fontSize: 13,
-                  fontWeight: 700,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 4,
-                }}
-              >
-                Track <ChevronRight size={14} />
-              </button>
-              <button
-                onClick={() => reorder(order)}
-                style={{
-                  flex: 1,
-                  background: 'var(--leaf-green)',
-                  color: '#fff',
-                  padding: '10px',
-                  borderRadius: 12,
-                  fontSize: 13,
-                  fontWeight: 700,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 6,
-                }}
-              >
-                <RotateCcw size={13} /> Reorder
-              </button>
+              <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
+                {order.items.slice(0, 3).map((item, idx) => (
+                  <div key={idx} style={{ width: 40, height: 40 }}>
+                    <ProduceArt id={item.productId} height={40} rounded={10} />
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+                <button
+                  onClick={() => reorder(order)}
+                  style={{
+                    flex: 1,
+                    background: 'var(--leaf-green-light)',
+                    color: 'var(--leaf-green)',
+                    padding: '8px',
+                    borderRadius: 10,
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 4,
+                  }}
+                >
+                  <RotateCcw size={12} /> Reorder
+                </button>
+                <button
+                  onClick={() => navigate('tracking', { order, tab: 'orders' })}
+                  style={{
+                    flex: 1,
+                    background: '#F4F7F2',
+                    color: 'var(--field-green)',
+                    padding: '8px',
+                    borderRadius: 10,
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                  }}
+                >
+                  Track
+                </button>
+              </div>
             </div>
           </div>
         ))}

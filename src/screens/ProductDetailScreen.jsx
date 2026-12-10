@@ -21,7 +21,7 @@ export function ProductDetailScreen() {
       <div
         style={{
           position: 'relative',
-          padding: '44px 18px 18px',
+          padding: '18px 18px 14px',
           background: 'var(--cream-bg)',
         }}
       >

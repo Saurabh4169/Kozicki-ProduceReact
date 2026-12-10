@@ -212,9 +212,12 @@ function Row({ label, value, bold, color }) {
 }
 
 export function CheckoutScreen() {
-  const { selectedAddress, setSelectedAddress, placeOrder, navigate } = useApp();
+  const { addresses, addAddress, selectedAddress, setSelectedAddress, placeOrder, navigate } = useApp();
   const [slot, setSlot] = useState('Today, 2:00 PM – 4:00 PM');
   const [payment, setPayment] = useState('Card •••• 4242');
+  const [addingAddr, setAddingAddr] = useState(false);
+  const [newLabel, setNewLabel] = useState('');
+  const [newStreet, setNewStreet] = useState('');
 
   const slots = ['Today, 2:00 PM – 4:00 PM', 'Today, 5:00 PM – 7:00 PM', 'Tomorrow, 9:00 AM – 11:00 AM'];
   const payments = ['Card •••• 4242', 'Apple Pay', 'Google Pay'];
@@ -247,7 +250,7 @@ export function CheckoutScreen() {
         Delivery Address
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {ADDRESSES.map((addr) => {
+        {addresses.map((addr) => {
           const active = selectedAddress.id === addr.id;
           return (
             <button
@@ -272,6 +275,78 @@ export function CheckoutScreen() {
             </button>
           );
         })}
+
+        {!addingAddr ? (
+          <button
+            type="button"
+            onClick={() => setAddingAddr(true)}
+            style={{
+              padding: '10px 12px',
+              borderRadius: 14,
+              border: '1.5px dashed #4C8C2B',
+              color: '#4C8C2B',
+              fontSize: 13,
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+            }}
+          >
+            <Plus size={15} /> Add New Address
+          </button>
+        ) : (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!newStreet.trim()) return;
+              addAddress(newLabel, newStreet);
+              setNewLabel('');
+              setNewStreet('');
+              setAddingAddr(false);
+            }}
+            style={{
+              background: '#fff',
+              border: '1px solid #EAEDE8',
+              borderRadius: 16,
+              padding: 12,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+            }}
+          >
+            <input
+              type="text"
+              placeholder="Label (e.g., Cottage, Parents)"
+              value={newLabel}
+              onChange={(e) => setNewLabel(e.target.value)}
+              style={{ padding: '9px 11px', borderRadius: 10, border: '1px solid #EAEDE8', fontSize: 13 }}
+            />
+            <input
+              type="text"
+              placeholder="Street Address, Waterford ON"
+              value={newStreet}
+              onChange={(e) => setNewStreet(e.target.value)}
+              required
+              style={{ padding: '9px 11px', borderRadius: 10, border: '1px solid #EAEDE8', fontSize: 13 }}
+            />
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button
+                type="button"
+                onClick={() => setAddingAddr(false)}
+                style={{ flex: 1, padding: '9px', borderRadius: 10, background: '#F4F7F2', color: '#5A6653', fontSize: 12.5, fontWeight: 600 }}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                style={{ flex: 1, padding: '9px', borderRadius: 10, background: '#4C8C2B', color: '#fff', fontSize: 12.5, fontWeight: 700 }}
+              >
+                Save Address
+              </button>
+            </div>
+          </form>
+        )}
       </div>
 
       {/* Out of Delivery Area Warning */}

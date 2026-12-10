@@ -16,7 +16,20 @@ export function AppProvider({ children }) {
     isGuest: false,
     points: 240,
   });
+  const [addresses, setAddresses] = useState(ADDRESSES);
   const [selectedAddress, setSelectedAddress] = useState(ADDRESSES[0]);
+
+  const addAddress = (label, street) => {
+    const newAddr = {
+      id: `addr-${Date.now()}`,
+      label: label.trim() || 'New Address',
+      street: street.trim(),
+      inArea: true,
+    };
+    setAddresses((prev) => [...prev, newAddr]);
+    setSelectedAddress(newAddr);
+    showToast(`Added ${newAddr.label}`);
+  };
   const [cart, setCart] = useState([
     {
       key: 'tomatoes-1 lb',
@@ -154,6 +167,8 @@ export function AppProvider({ children }) {
         setSearchQuery,
         user,
         setUser,
+        addresses,
+        addAddress,
         selectedAddress,
         setSelectedAddress,
         cart,

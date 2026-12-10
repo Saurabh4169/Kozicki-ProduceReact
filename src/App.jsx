@@ -8,7 +8,7 @@ import { ShopScreen } from './screens/ShopScreen';
 import { ProductDetailScreen } from './screens/ProductDetailScreen';
 import { CartScreen, CheckoutScreen, OrderConfirmationScreen } from './screens/CartCheckoutScreens';
 import { OrderTrackingScreen, OrderHistoryScreen } from './screens/OrderScreens';
-import { AccountScreen, OurFarmScreen } from './screens/AccountFarmScreens';
+import { AccountScreen, OurFarmScreen, HelpSupportScreen, SavedAddressesScreen, ManagePaymentsScreen, HarvestRewardsScreen } from './screens/AccountFarmScreens';
 
 const HIDE_NAV_SCREENS = ['splash', 'onboarding', 'login', 'checkout', 'confirmation'];
 
@@ -32,6 +32,10 @@ function AppShell() {
       {screen === 'orders' && <OrderHistoryScreen />}
       {screen === 'account' && <AccountScreen />}
       {screen === 'farm' && <OurFarmScreen />}
+      {screen === 'help' && <HelpSupportScreen />}
+      {screen === 'addresses' && <SavedAddressesScreen />}
+      {screen === 'payments' && <ManagePaymentsScreen />}
+      {screen === 'rewards' && <HarvestRewardsScreen />}
       {showNav && <BottomNav />}
     </div>
   );

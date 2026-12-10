@@ -106,6 +106,7 @@ export function OnboardingScreen() {
       className="animate-fade"
       style={{
         flex: 1,
+        height: '100%',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
@@ -165,7 +166,7 @@ export function OnboardingScreen() {
       </div>
 
       {/* Bottom Content */}
-      <div style={{ position: 'relative', zIndex: 2, padding: '0 24px 36px' }}>
+      <div style={{ position: 'relative', zIndex: 2, padding: '0 22px calc(20px + env(safe-area-inset-bottom, 0px))' }}>
         <span
           style={{
             display: 'block',
@@ -191,7 +192,7 @@ export function OnboardingScreen() {
         </p>
 
         {/* Centered Dots */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 22, marginBottom: 18 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 14, marginBottom: 14 }}>
           {SLIDES.map((_, i) => (
             <button
               key={i}

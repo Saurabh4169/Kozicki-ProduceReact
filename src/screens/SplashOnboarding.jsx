@@ -1,0 +1,468 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Phone, Mail, Lock, Eye, EyeOff, User } from 'lucide-react';
+import { Logo } from '../components/Logo';
+import { useApp } from '../context/AppContext';
+
+export function SplashScreen() {
+  const { navigate } = useApp();
+
+  useEffect(() => {
+    const timer = setTimeout(() => navigate('onboarding'), 1600);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div
+      onClick={() => navigate('onboarding')}
+      style={{
+        flex: 1,
+        background: 'linear-gradient(165deg, #1B2E12 0%, #2B4A1D 55%, #4C8C2B 100%)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '64px 28px 44px',
+        color: '#FFFFFF',
+        cursor: 'pointer',
+        position: 'relative',
+      }}
+    >
+      <span
+        style={{
+          color: '#E3B52B',
+          fontSize: 11.5,
+          fontWeight: 700,
+          letterSpacing: '0.1em',
+        }}
+      >
+        FARM FRESH DELIVERY • EST. 1941
+      </span>
+
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+        <Logo size="lg" />
+        <p style={{ fontFamily: 'var(--font-serif)', fontSize: 17, color: '#FFFFFF', marginTop: 18 }}>
+          Waterford, Ontario
+        </p>
+        <p style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.78)', marginTop: 4 }}>
+          Third-Generation Family Farm
+        </p>
+      </div>
+
+      <div style={{ width: '100%', maxWidth: 200, textAlign: 'center' }}>
+        <div
+          style={{
+            height: 4,
+            width: '100%',
+            background: 'rgba(255, 255, 255, 0.2)',
+            borderRadius: 4,
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              height: '100%',
+              background: '#E3B52B',
+              borderRadius: 4,
+              animation: 'fillBar 1.5s ease-out forwards',
+            }}
+          />
+        </div>
+        <p style={{ fontSize: 11.5, color: 'rgba(255, 255, 255, 0.75)', marginTop: 8, fontWeight: 600 }}>
+          Picked fresh every morning
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const SLIDES = [
+  {
+    title: 'Picked Fresh.\nDelivered Home.',
+    desc: 'Harvested at dawn on our 400-acre Waterford family farm and brought straight to your doorstep.',
+    tag: 'Norfolk County Grown',
+    image: '/images/farm-box.jpg',
+  },
+  {
+    title: 'Peak Season\nEvery Week.',
+    desc: 'From sweet corn and vine-ripened tomatoes to crisp peppers—always at peak flavour.',
+    tag: '100% Farm Direct',
+    image: '/images/tomatoes.jpg',
+  },
+  {
+    title: 'Three Generations\nSince 1941.',
+    desc: 'Family-grown produce you can trust, packed with care and delivered same-day.',
+    tag: 'Waterford, Ontario',
+    image: '/images/strawberries.jpg',
+  },
+];
+
+export function OnboardingScreen() {
+  const { navigate } = useApp();
+  const [step, setStep] = useState(0);
+  const slide = SLIDES[step];
+
+  return (
+    <div
+      className="animate-fade"
+      style={{
+        flex: 1,
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        overflow: 'hidden',
+        background: '#1B2E12',
+      }}
+    >
+      {/* Full-Screen Background Photo */}
+      <img
+        key={slide.image}
+        src={slide.image}
+        alt={slide.tag}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 35%, rgba(27,46,18,0.88) 70%, rgba(27,46,18,0.98) 100%)',
+        }}
+      />
+
+      {/* Top Bar */}
+      <div
+        style={{
+          position: 'relative',
+          zIndex: 2,
+          padding: '48px 22px 0',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <Logo size="sm" />
+        <button
+          onClick={() => navigate('login')}
+          style={{
+            fontSize: 12.5,
+            fontWeight: 700,
+            color: '#FFFFFF',
+            background: 'rgba(0, 0, 0, 0.35)',
+            backdropFilter: 'blur(8px)',
+            padding: '6px 14px',
+            borderRadius: 20,
+            border: '1px solid rgba(255,255,255,0.22)',
+          }}
+        >
+          Skip
+        </button>
+      </div>
+
+      {/* Bottom Content */}
+      <div style={{ position: 'relative', zIndex: 2, padding: '0 24px 36px' }}>
+        <span
+          style={{
+            display: 'block',
+            color: '#E3B52B',
+            fontSize: 12,
+            fontWeight: 700,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            marginBottom: 8,
+          }}
+        >
+          {slide.tag}
+        </span>
+
+        <h1
+          className="font-serif"
+          style={{ fontSize: 32, lineHeight: 1.12, color: '#FFFFFF', whiteSpace: 'pre-line' }}
+        >
+          {slide.title}
+        </h1>
+        <p style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.82)', marginTop: 10 }}>
+          {slide.desc}
+        </p>
+
+        {/* Centered Dots */}
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 22, marginBottom: 18 }}>
+          {SLIDES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setStep(i)}
+              style={{
+                width: i === step ? 24 : 8,
+                height: 8,
+                borderRadius: 4,
+                background: i === step ? '#E3B52B' : 'rgba(255,255,255,0.3)',
+                transition: 'all 0.25s ease',
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Slider-Style Continue CTA */}
+        <button
+          onClick={() => (step < SLIDES.length - 1 ? setStep(step + 1) : navigate('login'))}
+          style={{
+            width: '100%',
+            background: 'rgba(255, 255, 255, 0.14)',
+            backdropFilter: 'blur(10px)',
+            border: '1px solid rgba(255, 255, 255, 0.26)',
+            color: '#fff',
+            padding: '6px 6px 6px 22px',
+            borderRadius: 32,
+            fontSize: 15,
+            fontWeight: 700,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
+          }}
+        >
+          <span>{step < SLIDES.length - 1 ? 'Continue' : 'Get Started'}</span>
+          <span
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: '50%',
+              background: 'var(--leaf-green)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 4px 12px rgba(76, 140, 43, 0.45)',
+            }}
+          >
+            <ArrowRight size={18} color="#fff" />
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function LoginScreen() {
+  const { navigate, setUser } = useApp();
+  const [authTab, setAuthTab] = useState('login'); // login | signup
+  const [mode, setMode] = useState('phone');
+  const [nameVal, setNameVal] = useState('');
+  const [inputVal, setInputVal] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPass, setShowPass] = useState(false);
+
+  const handleContinue = (e) => {
+    e.preventDefault();
+    setUser((u) => ({
+      ...u,
+      name: authTab === 'signup' && nameVal.trim() ? nameVal.trim() : u.name,
+      isGuest: false,
+      phone: mode === 'phone' && inputVal ? inputVal : u.phone,
+      email: mode === 'email' && inputVal ? inputVal : u.email,
+    }));
+    navigate('home', { tab: 'home' });
+  };
+
+  const handleGuest = () => {
+    setUser((u) => ({ ...u, name: 'Guest Shopper', isGuest: true }));
+    navigate('home', { tab: 'home' });
+  };
+
+  return (
+    <div
+      className="animate-fade"
+      style={{
+        flex: 1,
+        background: '#FFFFFF',
+        padding: '50px 24px 30px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+      }}
+    >
+      <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Logo size="md" />
+          <div
+            style={{
+              display: 'flex',
+              background: '#F4F7F2',
+              borderRadius: 20,
+              padding: 3,
+              border: '1px solid #EAEDE8',
+            }}
+          >
+            {[
+              { id: 'login', label: 'Sign In' },
+              { id: 'signup', label: 'Sign Up' },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setAuthTab(t.id)}
+                style={{
+                  padding: '6px 14px',
+                  borderRadius: 17,
+                  fontSize: 12.5,
+                  fontWeight: 700,
+                  background: authTab === t.id ? '#4C8C2B' : 'transparent',
+                  color: authTab === t.id ? '#FFFFFF' : '#5A6653',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <h1 className="font-serif" style={{ fontSize: 28, color: 'var(--field-green)', marginTop: 26 }}>
+          {authTab === 'login' ? 'Welcome back' : 'Create account'}
+        </h1>
+        <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginTop: 6 }}>
+          {authTab === 'login'
+            ? 'Sign in to track your farm deliveries and reorder favourites.'
+            : 'Join Kozicki Produce for fresh Waterford farm-to-door delivery.'}
+        </p>
+
+        {/* Phone / Email Switcher */}
+        <div
+          style={{
+            display: 'flex',
+            background: '#F4F7F2',
+            borderRadius: 14,
+            padding: 4,
+            marginTop: 22,
+            border: '1px solid #EAEDE8',
+          }}
+        >
+          {['phone', 'email'].map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => setMode(m)}
+              style={{
+                flex: 1,
+                padding: '9px 0',
+                borderRadius: 11,
+                fontSize: 13,
+                fontWeight: 600,
+                background: mode === m ? '#FFFFFF' : 'transparent',
+                color: mode === m ? 'var(--field-green)' : 'var(--text-secondary)',
+                boxShadow: mode === m ? '0 2px 6px rgba(27,46,18,0.06)' : 'none',
+              }}
+            >
+              {m === 'phone' ? 'Phone Number' : 'Email Address'}
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={handleContinue} style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {authTab === 'signup' && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                background: '#FFFFFF',
+                border: '1.5px solid #EAEDE8',
+                borderRadius: 15,
+                padding: '13px 15px',
+              }}
+            >
+              <User size={18} color="#4C8C2B" />
+              <input
+                type="text"
+                placeholder="Full Name"
+                value={nameVal}
+                onChange={(e) => setNameVal(e.target.value)}
+                style={{ border: 'none', fontSize: 14.5, width: '100%', color: 'var(--field-green)' }}
+              />
+            </div>
+          )}
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              background: '#FFFFFF',
+              border: '1.5px solid #EAEDE8',
+              borderRadius: 15,
+              padding: '13px 15px',
+            }}
+          >
+            {mode === 'phone' ? <Phone size={18} color="#4C8C2B" /> : <Mail size={18} color="#4C8C2B" />}
+            <input
+              type={mode === 'phone' ? 'tel' : 'email'}
+              placeholder={mode === 'phone' ? '(519) 555-0148' : 'you@example.com'}
+              value={inputVal}
+              onChange={(e) => setInputVal(e.target.value)}
+              style={{ border: 'none', fontSize: 14.5, width: '100%', color: 'var(--field-green)' }}
+            />
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              background: '#FFFFFF',
+              border: '1.5px solid #EAEDE8',
+              borderRadius: 15,
+              padding: '13px 15px',
+            }}
+          >
+            <Lock size={18} color="#4C8C2B" />
+            <input
+              type={showPass ? 'text' : 'password'}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              style={{ border: 'none', fontSize: 14.5, width: '100%', color: 'var(--field-green)' }}
+            />
+            <button type="button" onClick={() => setShowPass(!showPass)} style={{ color: '#8B9685', display: 'flex' }}>
+              {showPass ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            style={{
+              width: '100%',
+              marginTop: 6,
+              background: 'var(--leaf-green)',
+              color: '#fff',
+              padding: '15px',
+              borderRadius: 16,
+              fontSize: 15.5,
+              fontWeight: 700,
+              boxShadow: '0 6px 18px rgba(76, 140, 43, 0.25)',
+            }}
+          >
+            {authTab === 'login' ? 'Sign In' : 'Create Account'}
+          </button>
+        </form>
+      </div>
+
+      <div style={{ textAlign: 'center' }}>
+        <button
+          onClick={handleGuest}
+          style={{
+            fontSize: 14,
+            fontWeight: 600,
+            color: 'var(--leaf-green)',
+            padding: '10px 16px',
+          }}
+        >
+          Browse as Guest →
+        </button>
+      </div>
+    </div>
+  );
+}

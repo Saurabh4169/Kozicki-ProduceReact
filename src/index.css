@@ -1,0 +1,129 @@
+:root {
+  --leaf-green: #4C8C2B;
+  --leaf-green-dark: #3B7020;
+  --leaf-green-light: #EBF4E5;
+  --field-green: #1B2E12;
+  --harvest-gold: #E3B52B;
+  --harvest-gold-soft: #FDF6DF;
+  --cream-bg: #FFFFFF;
+  --tomato-red: #D9412B;
+  --tomato-red-soft: #FDECE9;
+  --white: #FFFFFF;
+  --text-primary: #1B2E12;
+  --text-secondary: #5A6653;
+  --text-muted: #8B9685;
+  --border-light: #EAEDE8;
+  --shadow-sm: 0 2px 8px rgba(27, 46, 18, 0.06);
+  --shadow-md: 0 6px 20px rgba(27, 46, 18, 0.09);
+  --shadow-pill: 0 10px 30px rgba(27, 46, 18, 0.14);
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #141E10;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0;
+}
+
+/* Mobile Prototype Frame: 390 x 844 */
+.app-shell {
+  width: 390px;
+  height: 844px;
+  background-color: var(--cream-bg);
+  border-radius: 44px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55), 0 0 0 8px #263320;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 430px) {
+  #root {
+    padding: 0;
+  }
+  .app-shell {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.screen-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 104px;
+}
+
+.screen-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+input, select, textarea {
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(0); opacity: 0.75; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-fade {
+  animation: fadeIn 0.22s ease-out forwards;
+}

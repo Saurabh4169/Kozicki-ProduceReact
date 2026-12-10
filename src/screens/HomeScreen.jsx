@@ -427,6 +427,36 @@ export function HomeScreen() {
             Order Box <ChevronRight size={14} />
           </div>
         </div>
+        <div
+          onClick={() => navigate('farm')}
+          style={{
+            padding: '18px 4px 8px',
+            cursor: 'pointer',
+          }}
+        >
+          <div
+            className="font-serif"
+            style={{
+              fontSize: 22,
+              fontWeight: 800,
+              lineHeight: 1.2,
+              color: '#C5CCC0',
+              letterSpacing: '-0.01em',
+            }}
+          >
+            Three generations growing fresh produce
+          </div>
+          <div
+            style={{
+              fontSize: 13.5,
+              fontWeight: 700,
+              color: '#8B9685',
+              marginTop: 6,
+            }}
+          >
+            in Ontario since 1941. 🌱
+          </div>
+        </div>
       </div>
     </div>
   );

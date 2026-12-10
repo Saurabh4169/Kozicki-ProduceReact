@@ -16,6 +16,7 @@ import {
   X,
   ChevronDown,
   Check,
+  LogOut,
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { useApp } from '../context/AppContext';
@@ -250,6 +251,29 @@ export function AccountScreen() {
             </button>
           );
         })}
+      </div>
+
+      {/* Compact BigBasket-style Sign Out */}
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
+        <button
+          onClick={() => navigate('login')}
+          style={{
+            background: '#FFFFFF',
+            color: '#D9412B',
+            padding: '8px 20px',
+            borderRadius: 20,
+            fontSize: 13,
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            border: '1px solid rgba(217, 65, 43, 0.25)',
+            boxShadow: 'var(--shadow-sm)',
+          }}
+        >
+          <LogOut size={14} />
+          Sign Out
+        </button>
       </div>
 
       {/* Modern Edit Profile Modal */}

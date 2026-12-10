@@ -208,40 +208,26 @@ export function OnboardingScreen() {
           ))}
         </div>
 
-        {/* Slider-Style Continue CTA */}
+        {/* Clean Solid Green CTA */}
         <button
           onClick={() => (step < SLIDES.length - 1 ? setStep(step + 1) : navigate('login'))}
           style={{
             width: '100%',
-            background: 'rgba(255, 255, 255, 0.14)',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255, 255, 255, 0.26)',
-            color: '#fff',
-            padding: '6px 6px 6px 22px',
-            borderRadius: 32,
-            fontSize: 15,
+            background: '#4C8C2B',
+            color: '#FFFFFF',
+            padding: '15px 20px',
+            borderRadius: 16,
+            fontSize: 15.5,
             fontWeight: 700,
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'space-between',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
+            justifyContent: 'center',
+            gap: 8,
+            boxShadow: '0 8px 20px rgba(0, 0, 0, 0.25)',
           }}
         >
           <span>{step < SLIDES.length - 1 ? 'Continue' : 'Get Started'}</span>
-          <span
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: '50%',
-              background: 'var(--leaf-green)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(76, 140, 43, 0.45)',
-            }}
-          >
-            <ArrowRight size={18} color="#fff" />
-          </span>
+          <ArrowRight size={17} color="#fff" />
         </button>
       </div>
     </div>

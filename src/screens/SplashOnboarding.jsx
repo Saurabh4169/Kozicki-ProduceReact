@@ -7,13 +7,13 @@ export function SplashScreen() {
   const { navigate } = useApp();
 
   useEffect(() => {
-    const timer = setTimeout(() => navigate('onboarding'), 1600);
+    const timer = setTimeout(() => navigate('login'), 1600);
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <div
-      onClick={() => navigate('onboarding')}
+      onClick={() => navigate('login')}
       style={{
         flex: 1,
         background: 'linear-gradient(165deg, #1B2E12 0%, #2B4A1D 55%, #4C8C2B 100%)',
@@ -38,13 +38,13 @@ export function SplashScreen() {
         FARM FRESH DELIVERY • EST. 1941
       </span>
 
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', maxWidth: 280 }}>
         <Logo size="lg" />
-        <p style={{ fontFamily: 'var(--font-serif)', fontSize: 17, color: '#FFFFFF', marginTop: 18 }}>
+        <p style={{ fontFamily: 'var(--font-serif)', fontSize: 18, color: '#FFFFFF', marginTop: 18 }}>
           Waterford, Ontario
         </p>
-        <p style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.78)', marginTop: 4 }}>
-          Third-Generation Family Farm
+        <p style={{ fontSize: 13, fontWeight: 600, color: '#E3B52B', marginTop: 4 }}>
+          Three generations growing fresh produce since 1941
         </p>
       </div>
 
@@ -289,8 +289,8 @@ export function LoginScreen() {
           <div className="font-serif" style={{ fontSize: 22, fontWeight: 700 }}>
             Fresh from Waterford
           </div>
-          <div style={{ fontSize: 12.5, color: 'rgba(255, 255, 255, 0.8)', marginTop: 2 }}>
-            Farm-to-door delivery in 18 mins
+          <div style={{ fontSize: 12.5, color: 'rgba(255, 255, 255, 0.85)', marginTop: 2 }}>
+            Freshly picked &amp; sent with love.
           </div>
         </div>
       </div>

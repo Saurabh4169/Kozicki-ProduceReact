@@ -2,7 +2,7 @@ import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { BottomNav } from './components/BottomNav';
 import { Toast } from './components/Toast';
-import { SplashScreen, OnboardingScreen, LoginScreen } from './screens/SplashOnboarding';
+import { SplashScreen, LoginScreen } from './screens/SplashOnboarding';
 import { HomeScreen } from './screens/HomeScreen';
 import { ShopScreen } from './screens/ShopScreen';
 import { ProductDetailScreen } from './screens/ProductDetailScreen';
@@ -10,7 +10,7 @@ import { CartScreen, CheckoutScreen, OrderConfirmationScreen } from './screens/C
 import { OrderTrackingScreen, OrderHistoryScreen } from './screens/OrderScreens';
 import { AccountScreen, OurFarmScreen, HelpSupportScreen, SavedAddressesScreen, ManagePaymentsScreen, HarvestRewardsScreen } from './screens/AccountFarmScreens';
 
-const HIDE_NAV_SCREENS = ['splash', 'onboarding', 'login', 'checkout', 'confirmation'];
+const HIDE_NAV_SCREENS = ['splash', 'login', 'checkout', 'confirmation'];
 
 function AppShell() {
   const { screen } = useApp();
@@ -20,7 +20,6 @@ function AppShell() {
     <div className="app-shell">
       <Toast />
       {screen === 'splash' && <SplashScreen />}
-      {screen === 'onboarding' && <OnboardingScreen />}
       {screen === 'login' && <LoginScreen />}
       {screen === 'home' && <HomeScreen />}
       {screen === 'shop' && <ShopScreen />}

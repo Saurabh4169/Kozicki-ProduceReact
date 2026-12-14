@@ -17,6 +17,7 @@ import {
   ChevronDown,
   Check,
   LogOut,
+  Send,
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { useApp } from '../context/AppContext';
@@ -472,7 +473,28 @@ export function AccountScreen() {
 export function HelpSupportScreen() {
   const { orders, reorder, navigate } = useApp();
   const [openFaq, setOpenFaq] = useState(null);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState('');
+  const [messages, setMessages] = useState([
+    { from: 'bot', text: 'Hi! Welcome to Kozicki Produce Support. How can we help with your order today?' },
+  ]);
   const latest = orders[0];
+
+  const sendChat = (text) => {
+    const clean = text.trim();
+    if (!clean) return;
+    const lower = clean.toLowerCase();
+    let reply = 'Thanks for reaching out! Our Waterford farm team is checking this for you. For urgent help, call (519) 410-9299.';
+    if (lower.includes('order') || lower.includes('where')) {
+      reply = `Your latest order (${latest?.id || 'KP-4821'}) is "${latest?.status || 'Out for Delivery'}". You can track it live from the Orders tab!`;
+    } else if (lower.includes('missing') || lower.includes('damaged')) {
+      reply = 'Sorry about that! We will replace any missing or damaged produce on the next delivery or issue an instant credit.';
+    } else if (lower.includes('slot') || lower.includes('time')) {
+      reply = 'You can update your delivery window before dispatch. Let us know your preferred 2-hour slot!';
+    }
+    setMessages((prev) => [...prev, { from: 'user', text: clean }, { from: 'bot', text: reply }]);
+    setChatInput('');
+  };
 
   const faqs = [
     { q: 'Account Related', sub: 'Profile, Phone Number, Address and more.', a: 'You can update your name, phone, email, and saved addresses anytime from the Account tab.' },
@@ -493,73 +515,36 @@ export function HelpSupportScreen() {
           </button>
           <h1 className="font-serif" style={{ fontSize: 21, color: 'var(--field-green)' }}>Help & support</h1>
         </div>
-        <a
-          href="tel:5194107656"
-          aria-label="Call Support"
-          style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--leaf-green-light)', color: 'var(--leaf-green)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-        >
-          <Phone size={17} />
-        </a>
-      </div>
-
-      {latest && (
-        <div style={{ background: '#fff', borderRadius: 18, border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-sm)', display: 'flex', overflow: 'hidden', marginBottom: 12 }}>
-          <div style={{ width: 108, background: '#F4F7F2', padding: '14px 12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderRight: '1px solid var(--border-light)' }}>
-            <div>
-              <Package size={18} color="#4C8C2B" />
-              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--field-green)', marginTop: 6 }}>
-                {latest.status === 'Delivered' ? 'Order delivered' : latest.status}
-              </div>
-            </div>
-            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>{latest.date}</div>
-          </div>
-          <div style={{ flex: 1, padding: 14 }}>
-            <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--field-green)' }}>${latest.total.toFixed(2)} CAD</div>
-            <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-              <button onClick={() => reorder(latest)} style={{ flex: 1, background: 'var(--leaf-green-light)', color: 'var(--leaf-green)', padding: '8px', borderRadius: 10, fontSize: 12.5, fontWeight: 700 }}>
-                Reorder
-              </button>
-              <button onClick={() => navigate('tracking', { order: latest, tab: 'orders' })} style={{ flex: 1, background: '#F4F7F2', color: 'var(--field-green)', padding: '8px', borderRadius: 10, fontSize: 12.5, fontWeight: 700 }}>
-                Track
-              </button>
-            </div>
-          </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            onClick={() => setChatOpen(true)}
+            style={{
+              height: 36,
+              padding: '0 12px',
+              borderRadius: 18,
+              background: 'var(--leaf-green)',
+              color: '#fff',
+              fontSize: 12.5,
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+            }}
+          >
+            <MessageSquare size={14} /> Help
+          </button>
+          <a
+            href="tel:5194107656"
+            aria-label="Call Support"
+            style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--leaf-green-light)', color: 'var(--leaf-green)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Phone size={17} />
+          </a>
         </div>
-      )}
-
-      <button
-        onClick={() => navigate('orders', { tab: 'orders' })}
-        style={{ width: '100%', textAlign: 'center', color: 'var(--leaf-green)', fontSize: 13.5, fontWeight: 700, padding: '8px 0 18px' }}
-      >
-        View more orders &gt;
-      </button>
-
-      <h2 className="font-serif" style={{ fontSize: 18, color: 'var(--field-green)', marginBottom: 10 }}>FAQs</h2>
-      <div style={{ background: '#fff', borderRadius: 18, border: '1px solid var(--border-light)', overflow: 'hidden' }}>
-        {faqs.map((f, i) => (
-          <div key={f.q} style={{ borderTop: i > 0 ? '1px solid var(--border-light)' : 'none' }}>
-            <button
-              onClick={() => setOpenFaq(openFaq === i ? null : i)}
-              style={{ width: '100%', padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left' }}
-            >
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--field-green)' }}>{f.q}</div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{f.sub}</div>
-              </div>
-              <ChevronRight size={16} color="#8B9685" style={{ transform: openFaq === i ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s' }} />
-            </button>
-            {openFaq === i && (
-              <div style={{ padding: '0 16px 14px', fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{f.a}</div>
-            )}
-          </div>
-        ))}
       </div>
 
       {/* Visit & Contact Us */}
-      <h2 className="font-serif" style={{ fontSize: 18, color: 'var(--field-green)', marginTop: 20, marginBottom: 10 }}>
-        Visit &amp; Contact Us
-      </h2>
-      <div style={{ background: '#fff', borderRadius: 18, border: '1px solid var(--border-light)', padding: 16, boxShadow: 'var(--shadow-sm)' }}>
+      <div style={{ background: '#fff', borderRadius: 18, border: '1px solid var(--border-light)', padding: 16, boxShadow: 'var(--shadow-sm)', marginBottom: 20 }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, paddingBottom: 12, borderBottom: '1px solid var(--border-light)' }}>
           <div style={{ width: 34, height: 34, borderRadius: 10, background: 'var(--leaf-green-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <MapPin size={16} color="#4C8C2B" />
@@ -615,6 +600,132 @@ export function HelpSupportScreen() {
           ))}
         </div>
       </div>
+
+      <h2 className="font-serif" style={{ fontSize: 18, color: 'var(--field-green)', marginBottom: 10 }}>FAQs</h2>
+      <div style={{ background: '#fff', borderRadius: 18, border: '1px solid var(--border-light)', overflow: 'hidden' }}>
+        {faqs.map((f, i) => (
+          <div key={f.q} style={{ borderTop: i > 0 ? '1px solid var(--border-light)' : 'none' }}>
+            <button
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              style={{ width: '100%', padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left' }}
+            >
+              <div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--field-green)' }}>{f.q}</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{f.sub}</div>
+              </div>
+              <ChevronRight size={16} color="#8B9685" style={{ transform: openFaq === i ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s' }} />
+            </button>
+            {openFaq === i && (
+              <div style={{ padding: '0 16px 14px', fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{f.a}</div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Instamart / Flipkart Minutes-Style Live Support Chat */}
+      {chatOpen && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: '#FFFFFF',
+            display: 'flex',
+            flexDirection: 'column',
+            zIndex: 90,
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              height: '100%',
+              background: '#FFFFFF',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+            }}
+          >
+            <div style={{ background: 'linear-gradient(135deg, #1B2E12 0%, #3B7020 100%)', padding: '16px 18px', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13 }}>
+                  KP
+                </div>
+                <div>
+                  <div style={{ fontSize: 14.5, fontWeight: 700 }}>Kozicki Farm Support</div>
+                  <div style={{ fontSize: 11.5, color: '#E3B52B' }}>● Online • Replies in ~1 min</div>
+                </div>
+              </div>
+              <button onClick={() => setChatOpen(false)} style={{ color: '#fff', padding: 4 }}>
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="no-scrollbar" style={{ flex: 1, overflowY: 'auto', padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: '#F8FAF7' }}>
+              {messages.map((m, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    alignSelf: m.from === 'user' ? 'flex-end' : 'flex-start',
+                    maxWidth: '80%',
+                    background: m.from === 'user' ? 'var(--leaf-green)' : '#FFFFFF',
+                    color: m.from === 'user' ? '#FFFFFF' : 'var(--field-green)',
+                    padding: '10px 13px',
+                    borderRadius: m.from === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
+                    fontSize: 13,
+                    lineHeight: 1.45,
+                    border: m.from === 'user' ? 'none' : '1px solid #EAEDE8',
+                    boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
+                  }}
+                >
+                  {m.text}
+                </div>
+              ))}
+            </div>
+
+            <div className="no-scrollbar" style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '8px 14px', background: '#fff', borderTop: '1px solid #EAEDE8' }}>
+              {['Where is my order?', 'Missing / damaged item', 'Change delivery slot'].map((q) => (
+                <button
+                  key={q}
+                  onClick={() => sendChat(q)}
+                  style={{
+                    whiteSpace: 'nowrap',
+                    padding: '6px 11px',
+                    borderRadius: 16,
+                    background: '#F4F7F2',
+                    color: 'var(--leaf-green)',
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    border: '1px solid #DCE3D8',
+                  }}
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                sendChat(chatInput);
+              }}
+              style={{ display: 'flex', gap: 8, padding: '10px 14px 96px', background: '#fff', borderTop: '1px solid #EAEDE8' }}
+            >
+              <input
+                type="text"
+                placeholder="Type your message..."
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                style={{ flex: 1, padding: '10px 14px', borderRadius: 20, border: '1px solid #DCE3D8', fontSize: 13.5 }}
+              />
+              <button
+                type="submit"
+                style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--leaf-green)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Send size={16} />
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

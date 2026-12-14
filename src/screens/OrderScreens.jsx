@@ -310,13 +310,26 @@ export function OrderHistoryScreen() {
   const { orders, navigate, reorder } = useApp();
 
   return (
-    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '20px 18px 110px' }}>
-      <h1 className="font-serif" style={{ fontSize: 24, color: 'var(--field-green)' }}>
-        Your Orders
-      </h1>
-      <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 2 }}>
-        Track active deliveries or reorder in one tap
-      </p>
+    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '0 18px 110px' }}>
+      <div
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 30,
+          background: 'rgba(255, 255, 255, 0.96)',
+          backdropFilter: 'blur(12px)',
+          margin: '0 -18px',
+          padding: '18px 18px 12px',
+          borderBottom: '1px solid #EAEDE8',
+        }}
+      >
+        <h1 className="font-serif" style={{ fontSize: 24, color: 'var(--field-green)' }}>
+          Your Orders
+        </h1>
+        <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 2 }}>
+          Track active deliveries or reorder in one tap
+        </p>
+      </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 18 }}>
         {orders.map((order) => (

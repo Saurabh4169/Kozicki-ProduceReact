@@ -11,6 +11,7 @@ export function HomeScreen() {
   const { navigate, selectedAddress, setSelectedAddress, searchQuery, setSearchQuery, addToCart } = useApp();
   const [segment, setSegment] = useState('Vegetables');
   const [locating, setLocating] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const handleFetchLocation = () => {
     if (locating) return;
@@ -54,7 +55,11 @@ export function HomeScreen() {
   );
 
   return (
-    <div className="screen-scroll animate-fade" style={{ background: '#fff' }}>
+    <div
+      className="screen-scroll animate-fade"
+      style={{ background: '#fff' }}
+      onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 135)}
+    >
       {/* Hero Section with Background Video */}
       <div
         style={{
@@ -136,23 +141,33 @@ export function HomeScreen() {
         </div>
       </div>
 
-      {/* Overlapping Search Bar */}
-      <form
-        onSubmit={handleSearchSubmit}
+      {/* Sticky Uber-Style Top Search Bar */}
+      <div
         style={{
-          margin: '-26px 18px 0',
-          position: 'relative',
-          zIndex: 10,
-          background: '#fff',
-          borderRadius: 28,
-          padding: '6px 6px 6px 16px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 10,
-          boxShadow: 'var(--shadow-md)',
-          border: '1px solid var(--border-light)',
+          position: 'sticky',
+          top: 0,
+          zIndex: 35,
+          padding: scrolled ? '10px 18px' : '0 18px',
+          marginTop: scrolled ? 0 : -26,
+          background: scrolled ? 'rgba(255, 255, 255, 0.96)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          borderBottom: scrolled ? '1px solid #EAEDE8' : 'none',
+          transition: 'background 0.2s ease, padding 0.2s ease',
         }}
       >
+        <form
+          onSubmit={handleSearchSubmit}
+          style={{
+            background: '#fff',
+            borderRadius: 28,
+            padding: '6px 6px 6px 16px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            boxShadow: scrolled ? '0 2px 10px rgba(27, 46, 18, 0.08)' : 'var(--shadow-md)',
+            border: '1px solid var(--border-light)',
+          }}
+        >
         <Search size={18} color="#8B9685" />
         <input
           type="text"
@@ -191,7 +206,8 @@ export function HomeScreen() {
         >
           <ArrowRight size={17} />
         </button>
-      </form>
+        </form>
+      </div>
 
       {/* Rounded White Content Sheet */}
       <div
@@ -430,7 +446,9 @@ export function HomeScreen() {
         <div
           onClick={() => navigate('farm')}
           style={{
-            padding: '18px 4px 8px',
+            padding: '22px 18px 110px',
+            margin: '8px -18px -104px',
+            background: 'linear-gradient(180deg, #FFFFFF 0%, #EBF4E5 100%)',
             cursor: 'pointer',
           }}
         >

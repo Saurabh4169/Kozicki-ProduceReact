@@ -14,8 +14,23 @@ export function BottomNav() {
   const { activeTab, navigate, cartCount } = useApp();
 
   return (
-    <div
-      className="bottom-nav"
+    <>
+      {activeTab === 'home' && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: 92,
+            background: 'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(235, 244, 229, 0.85) 55%, #EBF4E5 100%)',
+            pointerEvents: 'none',
+            zIndex: 35,
+          }}
+        />
+      )}
+      <div
+        className="bottom-nav"
       style={{
         position: 'absolute',
         bottom: 16,
@@ -87,5 +102,6 @@ export function BottomNav() {
         );
       })}
     </div>
+    </>
   );
 }

@@ -61,8 +61,22 @@ export function AccountScreen() {
   ];
 
   return (
-    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '18px 18px 110px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+    <div className="screen-scroll animate-fade" style={{ background: 'var(--cream-bg)', padding: '0 18px 110px' }}>
+      <div
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 30,
+          background: 'rgba(255, 255, 255, 0.96)',
+          backdropFilter: 'blur(12px)',
+          margin: '0 -18px 14px',
+          padding: '16px 18px 12px',
+          borderBottom: '1px solid #EAEDE8',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
         <Logo size="sm" />
         <span style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 600 }}>Customer Portal</span>
       </div>
